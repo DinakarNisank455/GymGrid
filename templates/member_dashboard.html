@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/member_login">Member Dashboard</a>
+        <a href="/view_plan">Buy Plan</a>
+        <a href="/track_plan">Track Membership Plan</a>
+        <a href="/view_transactions">View Transactions</a>
+        <a href="/view_supplements">Buy Supplements</a>
+        <a href="/logout" style="float: right;">Logout</a>
+
+    </nav>
+
+    <div class="container">
+        <h1>Member Dashboard</h1>
+        <button class="btn" onclick="window.location.href='/buy_plan'">Buy Plan</button>
+        <button class="btn" onclick="window.location.href='/track_plan'">Track Membership Plan</button>
+        <button class="btn" onclick="window.location.href='/view_transactions'">View Transactions</button>
+        <button class="btn" onclick="window.location.href='/view_supplements'">Buy Supplements</button>
+    </div>
+</body>
+</html>

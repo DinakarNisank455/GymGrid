@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management Sysytem</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="favicon-32x32/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="favicon-16x16/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="styles.css"> <!-- Link to your CSS file -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+    
+        nav {
+            background-color: #333;
+            padding: 1rem;
+            text-align: center;
+        }
+    
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+    
+        nav a:hover {
+            color: #ff6b6b;
+        }
+
+        .nav-left,
+        .nav-right {
+            display: flex; /* Display links in a row */
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px 0;
+        }
+    
+        h1 {
+            color: #333;
+        }
+    
+        .subscription_type-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    
+        .subscription_card {
+            background-color: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+        }
+    
+        .supplement-card h3 {
+            color: #333;
+        }
+    
+        .btn {
+            padding: 10px 20px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    
+        .btn:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-left">
+                <img src="/static/images/gym_logo.png" alt="Logo">
+            </div>
+            <a href="/member_dashboard">Dashboard</a>
+            <a href="/view_plan">Buy Plan</a>
+            <a href="/buy_supplements">Buy Supplements</a>
+            <a href="/logout" style="float: right;">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+            <h1>Buy Subscription</h1>
+            <div class="subscription_type-list">
+                <p>Cost: ₹{{ plan.Amount }}</p>
+
+                <form action="" method="POST">
+                    <button type="submit">Proceed to Purchase</button>
+                </form>
+        </div>
+    </main>
+</body>
+</html>

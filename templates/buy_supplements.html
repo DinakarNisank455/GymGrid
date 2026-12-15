@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management System - Buy Supplement</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/member_login">Member Dashboard</a>
+        <a href="/view_supplements">View Supplements</a>
+        <a href="/logout" style="float: right;">Logout</a>
+    </nav>
+
+    <h1>Buy Supplements</h1>
+    
+    <div class="container">
+        <h3>{{ supplement.Supplement_Name }}</h3>
+        <p>Cost: ₹{{ supplement.Cost }}</p>
+        <form action="" method="POST">
+            <button class="btn" type="submit">Proceed to Purchase</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

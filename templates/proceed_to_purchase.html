@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Proceed to Purchase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/member_login">Member Dashboard</a>
+        <a href="/view_plan">Buy Plan</a>
+        <a href="/track_plan">Track Membership Plan</a>
+        <a href="/view_transactions">View Transactions</a>
+        <a href="/view_supplements">Buy Supplements</a>
+        <a href="/logout" style="float: right;">Logout</a>
+    </nav>
+    
+    <div class="container">
+        <h1>Confirm Purchase: {{ item.Name }}</h1>
+        <p>Cost: ₹{{ item.Cost }}</p>
+        <p>UPI ID: <strong>8143233886@ybl</strong></p>
+        <img src="{{ url_for('static', filename=qr_code_path.split('static/')[1]) }}" height="250px" alt="QR Code for Payment">
+        <form action="" method="POST">
+        <button type="submit">Confirm and Pay</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management Sysytem</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+        nav {
+            background-color: #333;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+        nav a:hover {
+            color: #ff6b6b;
+        }
+        .container {
+            text-align: center;
+            padding: 50px;
+        }
+        input, select {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 80%;
+            max-width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .btn {
+            padding: 10px 20px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin_dashboard">Admin Dashboard</a>
+        <a href="/modify_member">Modify Existing Member</a>
+        <a href="/modify_member">Manage Supplements</a>
+        <a href="/logout" style="float: right;">Log Out</a>
+    </nav>
+    <div class="container">
+        <h1>Add New Member</h1>
+        <form action="/add_member" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="text" name="name" placeholder="Member Name" required>
+            <input type="text" name="phone_number" placeholder="Phone Number" required>
+            <input type="date" name="date_of_birth" placeholder="Date of Birth" required>
+            <select name="gender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="text" name="address_line1" placeholder="Address Line 1" required>
+            <input type="text" name="address_line2" placeholder="Address Line 2">
+            <input type="text" name="street" placeholder="Street" required>
+            <input type="text" name="city" placeholder="City" required>
+            <input type="text" name="state" placeholder="State" required>
+            <input type="text" name="pincode" placeholder="Pincode" required>
+            <select name="Plan_chosen" required>
+                <option value="" disabled selected>Select plan</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Quaterly">Quaterly</option>
+                <option value="Half">Half</option>
+                <option value="Annualy">Annualy</option>
+            </select>
+            <button type="submit" class="btn">Add Member</button>
+        </form>
+    </div>
+</body>
+</html>

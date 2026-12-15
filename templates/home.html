@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            background-size: cover;
+            background-position: center center;
+            overflow: hidden;
+        }
+
+        nav {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 1rem;
+            display: flex;
+            align-items: center; /* Align items vertically */
+            justify-content: space-between; /* Space between left and right blocks */
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+        .nav-left,
+        .nav-right {
+            display: flex; /* Display links in a row */
+        }
+        
+        .nav-left a,
+        .nav-right a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: rgb(255, 107, 107);
+        }
+
+        .container{
+            width: 100%;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 200px;
+            margin-right: 100px;
+
+        }
+
+        .container a:hover {
+            color: rgb(1, 1, 1);    
+        }
+
+        .container_center {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .left-image {
+            width: 40%;
+            height: 100vh;
+            background-image: url('left-image.jpg'); /* Replace with actual image path */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .center-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* Align items to the bottom */
+            position: relative;
+            height: 100%; /* Ensure it takes full height */
+        }
+
+        .center-image {
+            width: 60%;
+            height: 50%;
+            background-image: url('center-image.jpg'); /* Replace with actual image path */
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin: 5px;
+            padding: 10px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-left">
+            <img src="/static/images/gym_laidy_logo.png" alt="Logo" style="height: 40px;">
+        </div>
+        <div class="nav-right">
+            <a href="#" onclick="navigateToPage('Admin')">Admin Login</a>
+            <a href="#" onclick="navigateToPage('Coach')">Coach Login</a>
+            <a href="#" onclick="navigateToPage('Member')">Member Login</a>
+        </div>
+    </nav>
+    
+
+    <!-- Main Container -->
+    <div class="container_center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" style="position: absolute; bottom: 0; left: 0; width: 100%; height: auto;">
+            <!-- First Curve -->
+            <path fill="rgba(0, 150, 136, 0.758)" d="M0,96L30,101.3C60,107,120,117,180,128C240,139,300,149,360,128C420,107,480,53,540,48C600,43,660,85,720,96C780,107,840,85,900,74.7C960,64,1020,64,1080,85.3C1140,107,1200,149,1260,154.7C1320,160,1380,128,1410,112L1440,96L1440,320L1410,320C1380,320,1320,320,1260,320C1200,320,1140,320,1080,320C1020,320,960,320,900,320C840,320,780,320,720,320C660,320,600,320,540,320C480,320,420,320,360,320C300,320,240,320,180,320C120,320,60,320,30,320H0Z"></path>
+            
+            <!-- Second Curve -->
+            <path fill="rgb(255, 107, 107)" d="M0,128L30,133.3C60,139,120,149,180,160C240,171,300,181,360,160C420,139,480,85,540,80C600,75,660,117,720,128C780,139,840,117,900,106.7C960,96,1020,96,1080,117.3C1140,139,1200,181,1260,186.7C1320,192,1380,160,1410,144L1440,128L1440,320L1410,320C1380,320,1320,320,1260,320C1200,320,1140,320,1080,320C1020,320,960,320,900,320C840,320,780,320,720,320C660,320,600,320,540,320C480,320,420,320,360,320C300,320,240,320,180,320C120,320,60,320,30,320H0Z"></path>
+        </svg>
+
+        <!-- Left Side Image -->
+        <div class="left-image">
+            <img src="/static/images/left_image_gym_logo2.png">
+        </div>
+
+        <div class="container">
+            <button onclick="navigateToPage('Admin')">Admin Login</button>
+            <button onclick="navigateToPage('Coach')">Coach Login</button>
+            <button onclick="navigateToPage('Member')">Member Login</button>
+        </div>
+        
+        <!-- Center Image and Content -->
+        <div class="center-content">
+            <div class="center-image"></div>
+            <div class="curve-layer"></div> <!-- Curve layer moved inside center-content -->
+        </div>
+
+    </div>
+
+    <script>
+        function navigateToPage(role) {
+            if (role === 'Member') {
+                window.location.href = '/member_login';
+            } else if (role === 'Admin') {
+                window.location.href = '/admin_login';
+            } else if (role === 'Coach') {
+                window.location.href = '/coach_login';
+            }
+        }
+    </script>
+    
+</body>
+</html>

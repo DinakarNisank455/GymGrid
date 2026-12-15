@@ -1,0 +1,114 @@
+body {
+    font-family: Arial, sans-serif;
+    background-image: url("/static/images/bg.png");
+    scroll-behavior: auto;
+    justify-content: center;
+    background-color: #f4f4f4;
+    overflow: auto;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    background-color: #333;
+    padding: 1rem;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    /* Display links in a row */
+}
+
+.nav-left a,
+.nav-right a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+nav a:hover {
+    color: #ff6b6b;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background: white;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+.container a:hover {
+    color: rgb(1, 1, 1);
+}
+
+h1 {
+    text-align: center;
+    color: #98fd01;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #333;
+}
+
+.btn {
+    border-radius: 5px;
+    margin: 10px;
+    padding: 10px 20px;
+    background-color: #ff6b6b;
+    color: white;
+    border: #333;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #333;
+}
+
+.supplement-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.supplement-card {
+    background-color: white;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    text-align: center;
+}
+
+.supplement-card h3 {
+    color: #333;
+}

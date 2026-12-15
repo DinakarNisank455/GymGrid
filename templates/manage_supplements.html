@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management Sysytem</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            height : 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+            overflow: hidden;
+
+        }
+
+        nav {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 1rem;
+            display: flex;
+            align-items: center; /* Align items vertically */
+            justify-content: space-between; /* Space between left and right blocks */
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+        .nav-left,
+        .nav-right {
+            display: flex; /* Display links in a row */
+        }
+        
+        .nav-left a,
+        .nav-right a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: rgb(255, 107, 107);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 50px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        table{
+            flex-wrap: wrap;
+        }
+        
+        input, select {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 80%;
+            max-width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #333;
+        }    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <img src="/static/images/gym_laidy_logo.png" alt="Logo"style="height: 40px;">
+        </div>
+        <a href="/">Home</a>
+        <a href="admin_dashboard">Admin Dashboard</a>
+        <a href="/add_member">Add Member</a>
+        <a href="/modify_member">Modify Existing Member</a>
+        <a href="/logout" style="float: right;">Logout</a>
+    </nav>
+    <div class="container">
+        <h1>Manage Supplements</h1>
+        <form action="/manage_supplements" method="POST">
+            <input type="text" name="supplement_id" placeholder="Supplement ID" required>
+            <input type="text" name="supplement_name" placeholder="Supplement Name" required>
+            <input type="text" name="quantity" placeholder="Quantity" required>
+            <input type="text" name="cost" placeholder="Supplement Cost" required>
+            <button type="submit" class="btn">Add/Update Supplement</button>
+        </form>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                    <th>Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for supplement in supplements %}
+                <tr>
+                    <td>{{ supplement[0] }}</td>
+                    <td>{{ supplement[1] }}</td>
+                    <td>{{ supplement[2] }}</td>
+                    <td>{{ supplement[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

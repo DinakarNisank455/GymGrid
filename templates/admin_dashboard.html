@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <nav>
+
+        <img scr="/static/images/gym_laidy_logo.png" alt="Logo" style="height: 40px;">
+
+        <a href="/">Home</a>
+        <a href="/add_member">Add Member</a>
+        <a href="/modify_member">Modify Existing Member</a>
+        <a href="/manage_supplements">Manage Supplements</a>
+        <a href="/logout" style="float: right;">Log Out</a>
+    </nav>
+    <h1>Admin Dashboard</h1>
+
+    <div class="container">
+        <button class="btn" onclick="window.location.href='/add_member'">Add Member</button>
+        <button class="btn" onclick="window.location.href='/modify_member'">Modify Existing Member</button>
+        <button class="btn" onclick="window.location.href='/manage_supplements'">Manage Supplements</button>
+        <!-- Add more Admin-specific functionalities here -->
+    </div>
+</body>
+
+</html>

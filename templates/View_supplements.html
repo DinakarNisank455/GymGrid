@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management System - View Supplements</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/member_dashboard">Member Dashboard</a>
+        <a href="/buy_subscription">Buy Subscription</a>
+        <a href="/track_plan">Track Plan</a>
+        <a href="/view_transactions">View Transactions</a>
+        <a href="/logout" style="float: right;">Logout</a>
+    </nav>
+
+    <div>
+        <h1>Available Supplements</h1>
+        <div class="supplement-list">
+            {% for supplement in supplements %}
+            <div class="supplement-card">
+                <h3>{{ supplement.Supplement_Name }}</h3>
+                <p>Cost: ₹{{ supplement.Cost }}</p>
+                <a href="{{ url_for('buy_supplements', supplement_id=supplement['Supplement_ID']) }}" 
+                    class="btn btn-primary">Buy Now</a>
+
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+
+</html>

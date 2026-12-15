@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management System - View Supplements</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        nav a:hover {
+            color: #ff6b6b;
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .supplement-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .supplement-card {
+            background-color: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+        }
+
+        .supplement-card h3 {
+            color: #333;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/member_dashboard">Member Dashboard</a>
+        <a href="/buy_subscription">Buy Subscription</a>
+        <a href="/track_plan">Track Plan</a>
+        <a href="/view_transactions">View Transactions</a>
+        <a href="/logout" style="float: right;">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h1>Available Plans</h1>
+        <div class="supplement-list">
+            {% for plan in plan %}
+            <div class="supplement-card">
+                <h3>{{ plan.plan }}</h3>
+                <p>Cost: ₹{{ plan.amount }}</p>
+                <a href="{{ url_for('buy_plan', plan_id=plan['plan_ID']) }}"
+                    class="btn btn-primary">Buy Now</a>
+
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+        nav {
+            background-color: #333;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+        nav a:hover {
+            color: #ff6b6b;
+        }
+        .container {
+            text-align: center;
+            padding: 50px;
+        }
+        input, select {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 80%;
+            max-width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .btn {
+            padding: 10px 20px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<nav>
+
+    <img scr="/static/images/gym_laidy_logo.png" alt="Logo" style="height: 40px;">
+
+    <a href="/">Home</a>
+    <a href="/admin_dashboard">Admin Dashboard</a>
+    <a href="/add_member">Add Member</a>
+    <a href="/manage_supplements">Manage Supplements</a>
+    <a href="/logout" style="float: right;">Log Out</a>
+</nav>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <ul class="flashes">
+        {% for category, message in messages %}
+        <li class="flash {{ category }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+    <div class="container">
+        <h1>Modify Existing Members</h1>
+        <form method="POST">
+            <label for="member_id">Select Member:</label>
+            <select name="member_id" id="member_id" required>
+                <option value="" disabled selected>Select a member</option>
+                {% for member in members %}
+                <option value="{{ member.member_id }}">{{ member.name }} (ID: {{ member.member_id }})</option>
+                {% endfor %}
+            </select>
+
+            <input type="text" name="name" placeholder="Member Name" >
+            <input type="text" name="phone_number" placeholder="Phone Number" >
+            <input type="text" name="address_line1" placeholder="Address Line 1" >
+            <input type="text" name="address_line2" placeholder="Address Line 2">
+            <input type="text" name="street" placeholder="Street" >
+            <input type="text" name="city" placeholder="City" >
+            <input type="text" name="state" placeholder="State" >
+            <input type="text" name="pincode" placeholder="Pincode" >
+            <button type="submit" class="btn">Modify Member</button>
+        </form>
+    </div>
+</body>
+</html>
